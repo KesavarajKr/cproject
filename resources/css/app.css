@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-brand-50: #f8fafc;
+    --color-brand-100: #eef2f6;
+    --color-brand-200: #d7dee8;
+    --color-brand-300: #b8c2cf;
+    --color-brand-400: #8592a3;
+    --color-brand-500: #5e6b7c;
+    --color-brand-600: #404b5a;
+    --color-brand-700: #28313d;
+    --color-brand-800: #161b23;
+    --color-brand-900: #0a0d12;
+    --color-accent-100: #fff0e5;
+    --color-accent-300: #ffb174;
+    --color-accent-500: #ff7a1a;
+}
+
+@layer base {
+    :root {
+        --app-bg: #f5f7fb;
+        --app-surface: #ffffff;
+        --app-line: #dbe3ee;
+        --app-line-strong: #cfd8e3;
+        --app-text: #101418;
+        --app-muted: #5d6776;
+        --app-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-brand-900 antialiased;
+        background: var(--app-bg);
+        color: var(--app-text);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-medium tracking-[-0.03em] text-brand-900;
+    }
+
+    .content-card table {
+        @apply w-full border-collapse overflow-hidden rounded-[24px] border bg-white;
+        border-color: var(--app-line);
+    }
+
+    .content-card thead {
+        background: #f9fbfd;
+    }
+
+    .content-card th {
+        @apply border-b px-6 py-4 text-left text-[0.76rem] font-bold uppercase tracking-[0.08em] text-brand-600;
+        border-color: var(--app-line);
+    }
+
+    .content-card td {
+        @apply border-b px-6 py-5 align-middle text-[0.95rem] text-brand-800;
+        border-color: var(--app-line);
+    }
+
+    .content-card tbody tr:hover {
+        background: #fafcff;
+    }
+
+    .content-card input,
+    .content-card select,
+    .content-card textarea {
+        @apply rounded-[14px] border bg-white text-brand-900 shadow-none outline-none transition;
+        border-color: var(--app-line-strong);
+    }
+
+    .content-card input:focus,
+    .content-card select:focus,
+    .content-card textarea:focus {
+        border-color: #aeb9c8;
+        box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.05);
+    }
+}
+
+@layer components {
+    .dashboard-table-wrap {
+        @apply overflow-x-auto rounded-[24px] border bg-white;
+        border-color: var(--app-line);
+        box-shadow: var(--app-shadow);
+    }
+
+    .dashboard-section-card {
+        @apply rounded-[24px] border bg-white;
+        border-color: var(--app-line);
+        box-shadow: var(--app-shadow);
+    }
+
+    .dashboard-chip {
+        @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold tracking-[0.08em];
+        border-color: #d8e4ff;
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .dashboard-muted-text {
+        @apply text-sm text-brand-500;
+    }
+
+    .content-card [class$='-shell'],
+    .content-card [class*='-shell '],
+    .content-card [class$='-summary'],
+    .content-card [class*='-summary '] {
+        background: #ffffff !important;
+        border: 1px solid var(--app-line) !important;
+        box-shadow: var(--app-shadow) !important;
+    }
+
+    .content-card [class$='-button'],
+    .content-card [class*='-button '],
+    .content-card [class$='-submit'],
+    .content-card [class*='-submit '] {
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+    }
+
+    .content-card [class$='-button']:hover,
+    .content-card [class*='-button ']:hover,
+    .content-card [class$='-submit']:hover,
+    .content-card [class*='-submit ']:hover {
+        transform: translateY(-1px);
+    }
+}
